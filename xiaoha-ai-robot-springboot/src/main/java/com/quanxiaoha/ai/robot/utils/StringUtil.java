@@ -18,7 +18,7 @@ public class StringUtil {
      * @return 摘要文本，如果原问题长度不足则返回原问题
      */
     public static String truncate(String message, int maxLength) {
-        if (StringUtils.isBlank(message)) {
+        if (StringUtils.isBlank(message) || maxLength <= 0) {
             return "";
         }
 
@@ -29,7 +29,20 @@ public class StringUtil {
             return trimmed;
         }
 
-        // 截取指定长度
-        return trimmed.substring(0, maxLength);
+        // 截取指定长度并追加省略号
+        return trimmed.substring(0, maxLength) + "...";
+    }
+
+    /**
+     * 手机号脱敏处理（保留前3位和后4位）
+     *
+     * @param phone 原始手机号
+     * @return 脱敏后的手机号
+     */
+    public static String maskPhone(String phone) {
+        if (StringUtils.isBlank(phone) || phone.length() != 11) {
+            return phone;
+        }
+        return phone.substring(0, 3) + "****" + phone.substring(7);
     }
 }

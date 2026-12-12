@@ -15,7 +15,7 @@ import lombok.Getter;
 public enum ResponseCodeEnum implements BaseExceptionInterface {
 
     // ----------- 通用异常状态码 -----------
-    SYSTEM_ERROR("10000", "出错啦，后台小哥正在努力修复中..."),
+    SYSTEM_ERROR("10000", "系统繁忙，请稍后再试"),
     PARAM_NOT_VALID("10001", "参数错误"),
 
 
@@ -26,6 +26,7 @@ public enum ResponseCodeEnum implements BaseExceptionInterface {
     UPLOAD_FILE_FAILED("20003", "文件上传失败"),
     MARKDOWN_FILE_NOT_FOUND("20004", "Markdown 问答文件不存在"),
     MARKDOWN_FILE_CANT_DELETE("20005", "正在处理中的 Markdown 问答文件，不允许删除"),
+    USER_NOT_LOGIN("20006", "用户未登录，请先登录"),
     ;
 
     // 异常码
