@@ -1,8 +1,8 @@
 import axios from "@/axios";
 
-// 新建对话
-export function newChat(message) {
-    return axios.post("/chat/new", {message})
+// 新建对话（同事C新增 modelName 模型参数）
+export function newChat(message, modelName) {
+    return axios.post("/chat/new", {message, modelName})
 }
 
 // 查询历史消息分页列表
@@ -23,4 +23,9 @@ export function deleteChat(uuid) {
 // 重命名对话
 export function renameChat(id, summary) {
     return axios.post("/chat/summary/rename", {id, summary})
+}
+
+// 导出对话记录（同事C新增）
+export function exportChatHistory(chatId) {
+    return axios.post("/chat/export", {chatId})
 }
