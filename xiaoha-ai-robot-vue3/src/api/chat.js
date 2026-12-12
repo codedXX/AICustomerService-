@@ -25,7 +25,7 @@ export function renameChat(id, summary) {
     return axios.post("/chat/summary/rename", {id, summary})
 }
 
-// 置顶/取消置顶对话（dyx新增）
-export function pinChat(chatId, pinned) {
-    return axios.post("/chat/pin", {chatId, pinned})
+// 导出对话记录（同事C新增）
+export function exportChatHistory(chatId) {
+    return axios.post("/chat/export", {chatId})
 }
