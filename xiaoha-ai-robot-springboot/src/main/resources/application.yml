@@ -1,5 +1,5 @@
 server:
-  port: 8090 # dyx 本地联调修改端口为 8090
+  port: 8082 # 项目启动端口
 
 spring:
   application:
