@@ -22,7 +22,8 @@ public class StringUtil {
             return "";
         }
 
-        String trimmed = message.trim();
+        // 将连续换行或空白统一折叠为单个空格
+        String trimmed = message.trim().replaceAll("\\s+", " ");
 
         // 如果文本长度小于等于最大长度，直接返回
         if (trimmed.length() <= maxLength) {
@@ -31,5 +32,18 @@ public class StringUtil {
 
         // 截取指定长度
         return trimmed.substring(0, maxLength);
+    }
+
+    /**
+     * 去除 Markdown 文本中的常见格式符号（如 #、*、`）
+     *
+     * @param text 原始 Markdown 文本
+     * @return 纯文本内容
+     */
+    public static String cleanMarkdown(String text) {
+        if (StringUtils.isBlank(text)) {
+            return "";
+        }
+        return text.replaceAll("[#*`>-]", "").trim();
     }
 }
